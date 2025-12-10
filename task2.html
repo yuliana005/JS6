@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История просмотров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .products {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .product {
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product:hover {
+            background-color: #0056b3;
+        }
+        .history {
+            margin-top: 20px;
+            border-top: 2px solid #ccc;
+            padding-top: 20px;
+        }
+        .history ul {
+            list-style: none;
+            padding: 0;
+        }
+        .history li {
+            padding: 5px;
+            background-color: #f9f9f9;
+            margin-bottom: 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Товары</h2>
+    <div class="products">
+        <button class="product" data-name="Товар 1">Товар 1</button>
+        <button class="product" data-name="Товар 2">Товар 2</button>
+        <button class="product" data-name="Товар 3">Товар 3</button>
+        <button class="product" data-name="Товар 4">Товар 4</button>
+        <button class="product" data-name="Товар 5">Товар 5</button>
+    </div>
+
+    <div class="history">
+        <h3>Вы недавно смотрели:</h3>
+        <ul id="viewedList">
+        </ul>
+    </div>
+
+    <script>
+        function getViewedProducts() {
+            const data = localStorage.getItem('viewedProducts');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveViewedProducts(products) {
+            localStorage.setItem('viewedProducts', JSON.stringify(products));
+        }
+
+        function updateHistoryDisplay() {
+            const products = getViewedProducts();
+            const list = document.getElementById('viewedList');
+            list.innerHTML = '';
+
+            const lastThree = [...new Set(products)].slice(-3).reverse();
+
+            if (lastThree.length === 0) {
+                list.innerHTML = '<li>История просмотров пуста</li>';
+            } else {
+                lastThree.forEach(product => {
+                    const li = document.createElement('li');
+                    li.textContent = product;
+                    list.appendChild(li);
+                });
+            }
+        }
+
+        document.querySelectorAll('.product').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.getAttribute('data-name');
+                let products = getViewedProducts();
+                products.push(productName);
+                saveViewedProducts(products);
+                updateHistoryDisplay();
+            });
+        });
+
+        updateHistoryDisplay();
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки интерфейса</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s, font-size 0.3s;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Настройки интерфейса</h2>
+        <form id="settingsForm">
+            <div class="form-group">
+                <label>Цвет фона:</label>
+                <select id="bgColor">
+                    <option value="#ffffff">Белый</option>
+                    <option value="#f0f0f0">Светло-серый</option>
+                    <option value="#f5f5dc">Бежевый</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Размер шрифта:</label>
+                <div>
+                    <label><input type="radio" name="fontSize" value="14px"> 14px</label>
+                    <label><input type="radio" name="fontSize" value="16px"> 16px</label>
+                    <label><input type="radio" name="fontSize" value="18px"> 18px</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Приветствие (имя):</label>
+                <input type="text" id="userName" placeholder="Введите ваше имя">
+            </div>
+            <button type="submit">Применить и сохранить</button>
+        </form>
+    </div>
+
+    <script>
+        function loadSettings() {
+            const bgColor = localStorage.getItem('bgColor');
+            const fontSize = localStorage.getItem('fontSize');
+            const userName = localStorage.getItem('userName');
+
+            if (bgColor) {
+                document.body.style.backgroundColor = bgColor;
+                document.getElementById('bgColor').value = bgColor;
+            }
+            if (fontSize) {
+                document.body.style.fontSize = fontSize;
+                document.querySelector(`input[name="fontSize"][value="${fontSize}"]`).checked = true;
+            }
+            if (userName) {
+                document.getElementById('userName').value = userName;
+            }
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const bgColor = document.getElementById('bgColor').value;
+            const fontSize = document.querySelector('input[name="fontSize"]:checked').value;
+            const userName = document.getElementById('userName').value;
+
+            localStorage.setItem('bgColor', bgColor);
+            localStorage.setItem('fontSize', fontSize);
+            localStorage.setItem('userName', userName);
+
+            document.body.style.backgroundColor = bgColor;
+            document.body.style.fontSize = fontSize;
+
+            alert('Настройки сохранены!');
+        });
+
+        loadSettings();
+    </script>
+</body>
+</html>
